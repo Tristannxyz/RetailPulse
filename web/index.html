@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailPulse — Retail Sales & BI Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Crect x='7' y='20' width='4' height='9' rx='1.2' fill='rgba(255,255,255,0.35)'/%3E%3Crect x='16' y='15' width='4' height='14' rx='1.2' fill='rgba(255,255,255,0.35)'/%3E%3Crect x='25' y='10' width='4' height='19' rx='1.2' fill='rgba(255,255,255,0.35)'/%3E%3Cpolyline points='5,19 11,19 14.5,11 19,24 23,14 26,17 31,17' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rpLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#rpLogoGrad)" />
+            <rect x="7" y="20" width="4" height="9" rx="1.2" fill="rgba(255,255,255,0.32)" />
+            <rect x="16" y="15" width="4" height="14" rx="1.2" fill="rgba(255,255,255,0.32)" />
+            <rect x="25" y="10" width="4" height="19" rx="1.2" fill="rgba(255,255,255,0.32)" />
+            <polyline points="5,19 11,19 14.5,11 19,24 23,14 26,17 31,17" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">RetailPulse</div>
+          <div class="brand-sub">BI Analytics</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-page="overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Executive Overview</span>
+        </button>
+        <button class="nav-item" data-page="sales">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>Sales Performance</span>
+        </button>
+        <button class="nav-item" data-page="products">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Product Performance</span>
+        </button>
+        <button class="nav-item" data-page="customers">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customer Analysis</span>
+        </button>
+        <button class="nav-item" data-page="regions">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Regional Analysis</span>
+        </button>
+        <button class="nav-item" data-page="profitability">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg>
+          <span>Profitability</span>
+        </button>
+        <button class="nav-item" data-page="returns">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Returns &amp; Insights</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dataset-pill" id="rowCountBadge">Loading dataset...</div>
+        <button class="btn-secondary full-width theme-btn" id="themeToggle">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Top Filter Bar -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Executive Overview</h1>
+          <p id="pageSubtitle">Sample Superstore performance across 2023–2026</p>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label for="startDate">From</label>
+            <input type="date" id="startDate" />
+          </div>
+          <div class="filter-group">
+            <label for="endDate">To</label>
+            <input type="date" id="endDate" />
+          </div>
+          <div class="filter-group">
+            <label for="regionFilter">Region</label>
+            <select id="regionFilter"><option value="ALL">All Regions</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter"><option value="ALL">All Categories</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="segmentFilter">Segment</label>
+            <select id="segmentFilter"><option value="ALL">All Segments</option></select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn-secondary" id="resetFilters">Reset</button>
+            <button class="btn-primary" id="exportCsv">Export CSV</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Empty State -->
+      <div class="empty-banner hidden" id="emptyBanner">
+        No records match your current filters. Try widening the date range or clicking <strong>Reset</strong>.
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <section class="content" id="pageContent">
+        <div class="loading-state">Loading RetailPulse data...</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
